@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="152" viewBox="0 0 800 152">
+  <rect x="0.5" y="0.5" width="799" height="151" rx="14" fill="#1c1c1c" stroke="#2e2e2e"/>
+  <text x="28" y="40" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#f0a03c">// linguagens mais usadas</text>
+  <clipPath id="barra"><rect x="28" y="62" width="744" height="12" rx="6"/></clipPath>
+  <rect x="28" y="62" width="744" height="12" rx="6" fill="#2a2a2a"/>
+  <g clip-path="url(#barra)">
+    <rect x="28" y="62" width="406" height="12" fill="#ff5a5f"/>
+    <rect x="434" y="62" width="144" height="12" fill="#f0a03c"/>
+    <rect x="578" y="62" width="93" height="12" fill="#6f42c1"/>
+    <rect x="671" y="62" width="62" height="12" fill="#f7df1e"/>
+    <rect x="733" y="62" width="36" height="12" fill="#8a8a8a"/>
+    <rect x="769" y="62" width="3" height="12" fill="#4aa3e8"/>
+  </g>
+  <circle cx="34" cy="103" r="6" fill="#ff5a5f"/>
+  <text x="48" y="108" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#ececec">Java</text>
+  <text x="252" y="108" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#a3a3a3">54.6%</text>
+  <circle cx="282" cy="103" r="6" fill="#f0a03c"/>
+  <text x="296" y="108" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#ececec">HTML</text>
+  <text x="500" y="108" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#a3a3a3">19.4%</text>
+  <circle cx="530" cy="103" r="6" fill="#6f42c1"/>
+  <text x="544" y="108" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#ececec">CSS</text>
+  <text x="748" y="108" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#a3a3a3">12.6%</text>
+  <circle cx="34" cy="131" r="6" fill="#f7df1e"/>
+  <text x="48" y="136" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#ececec">JavaScript</text>
+  <text x="252" y="136" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#a3a3a3">8.4%</text>
+  <circle cx="282" cy="131" r="6" fill="#8a8a8a"/>
+  <text x="296" y="136" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#ececec">C</text>
+  <text x="500" y="136" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#a3a3a3">4.8%</text>
+  <circle cx="530" cy="131" r="6" fill="#4aa3e8"/>
+  <text x="544" y="136" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#ececec">TypeScript</text>
+  <text x="748" y="136" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#a3a3a3">0.3%</text>
+</svg>
