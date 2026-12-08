@@ -5,44 +5,14 @@
 <h2 align="left" translate="no"> Até o momento</h2>
  
 <div align="left">
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" height="35" />
-  <img width="11" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/spring/spring-original.svg" height="35" />
-  <img width="11" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" height="35" />
-  <img width="11" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg" height="35" />
-  <img width="11" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg" height="35" />
-  <img width="11" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" height="35" />
-  <img width="11" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" height="35" />
-  <img width="11" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" height="35" />
-  <img width="11" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" height="35" />
-  <img width="11" />
-  <img src="https://devicon-website.vercel.app/api/github/original.svg?color=white" height="35" />
-  <img width="11" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" height="40" />
+  <img src="https://skillicons.dev/icons?i=java,spring,mysql,postgres,mongodb,html,css,js,git,github,docker&theme=dark" alt="Tecnologias que uso" />
 </div>
  
 <!-- Linha separadora -->
 <hr/>
 <h2 align="left" translate="no"> Em breve</h2>
 <div align="left">
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" height="35" />
-  <img width="11" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/angular/angular-original.svg" height="35" />
-  <img width="11" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" height="35" />
-  <img width="11" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg" height="35" />
-  <img width="11" />
-  <img src="https://upload.wikimedia.org/wikipedia/commons/3/39/Kubernetes_logo_without_workmark.svg" height="35" />
-  <img width="11" />
-  <img src="https://upload.wikimedia.org/wikipedia/commons/9/93/Amazon_Web_Services_Logo.svg" height="30" />
+  <img src="https://skillicons.dev/icons?i=ts,angular,react,nodejs,kubernetes,aws&theme=dark" alt="Tecnologias que vou estudar" />
 </div>
  
 <hr/>
