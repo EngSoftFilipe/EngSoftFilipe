@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="150" viewBox="0 0 800 150">
   <rect x="0.5" y="0.5" width="799" height="149" rx="14" fill="#1c1c1c" stroke="#2e2e2e"/>
   <text x="28" y="40" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#f0a03c">// github stats</text>
-  <text x="28" y="98" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="32" font-weight="700" fill="#ececec">184</text>
+  <text x="28" y="98" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="32" font-weight="700" fill="#ececec">185</text>
   <text x="28" y="120" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#a3a3a3">Commits no último ano</text>
   <line x1="200" y1="66" x2="200" y2="118" stroke="#2e2e2e"/>
   <text x="214" y="98" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="32" font-weight="700" fill="#ececec">17</text>
   <text x="214" y="120" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#a3a3a3">Repositórios</text>
   <line x1="386" y1="66" x2="386" y2="118" stroke="#2e2e2e"/>
-  <text x="400" y="98" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="32" font-weight="700" fill="#ececec">3</text>
+  <text x="400" y="98" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="32" font-weight="700" fill="#ececec">4</text>
   <text x="400" y="120" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#a3a3a3">Pull requests</text>
   <line x1="572" y1="66" x2="572" y2="118" stroke="#2e2e2e"/>
   <text x="586" y="98" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="32" font-weight="700" fill="#ececec">1</text>
