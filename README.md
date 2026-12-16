@@ -11,19 +11,35 @@
 
 <hr/>
 
-<h2 align="left" translate="no">// até o momento</h2>
-<div align="left">
-  <img src="https://skillicons.dev/icons?i=java,spring,mysql,postgres,mongodb,html,css,js,git,github,docker&theme=dark" alt="Tecnologias que uso" />
+<h2 align="center" translate="no">Back-end</h2>
+<div align="center">
+  <img src="https://skillicons.dev/icons?i=java,spring,hibernate,maven&theme=dark" alt="Back-end" />
 </div>
 
-<h2 align="left" translate="no">// em breve</h2>
-<div align="left">
+<h2 align="center" translate="no">Front-end</h2>
+<div align="center">
+  <img src="https://skillicons.dev/icons?i=html,css,js&theme=dark" alt="Front-end" />
+</div>
+
+<h2 align="center" translate="no">Banco de dados</h2>
+<div align="center">
+  <img src="https://skillicons.dev/icons?i=postgres,mysql,mongodb&theme=dark" alt="Bancos de dados" />
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/flyway/flyway-original.svg" width="48" height="48" alt="Flyway" />
+</div>
+
+<h2 align="center" translate="no">Ferramentas</h2>
+<div align="center">
+  <img src="https://skillicons.dev/icons?i=git,github,docker,idea,vscode,postman&theme=dark" alt="Ferramentas" />
+</div>
+
+<h2 align="center" translate="no">Em breve</h2>
+<div align="center">
   <img src="https://skillicons.dev/icons?i=ts,angular,react,nodejs,kubernetes,aws&theme=dark" alt="Tecnologias que vou estudar" />
 </div>
 
 <hr/>
 
-<h2 align="left" translate="no">// estatísticas</h2>
+<h2 align="center" translate="no">Estatísticas</h2>
 <div align="center">
   <img src="./assets/stats.svg" width="100%" alt="GitHub stats" />
   <img src="./assets/linguagens.svg" width="100%" alt="Linguagens mais usadas" />
