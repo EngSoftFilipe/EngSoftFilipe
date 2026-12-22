@@ -6,7 +6,7 @@
 </style>
   <rect x="0.5" y="0.5" width="799" height="149" rx="14" fill="#1c1c1c" stroke="#2e2e2e"/>
   <text x="28" y="40" font-family="'Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#f0a03c">// github stats</text>
-  <text x="28" y="100" font-family="'Bebas', Impact, sans-serif" font-size="44" fill="#ececec">213</text>
+  <text x="28" y="100" font-family="'Bebas', Impact, sans-serif" font-size="44" fill="#ececec">214</text>
   <text x="28" y="120" font-family="'Grotesk', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#a3a3a3">Commits no último ano</text>
   <line x1="200" y1="66" x2="200" y2="118" stroke="#2e2e2e"/>
   <text x="214" y="100" font-family="'Bebas', Impact, sans-serif" font-size="44" fill="#ececec">17</text>
