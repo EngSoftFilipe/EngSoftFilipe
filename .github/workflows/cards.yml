@@ -34,5 +34,5 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add assets/stats.svg assets/linguagens.svg
+          git add assets/stats.svg assets/linguagens.svg assets/cidade.svg
           git diff --staged --quiet || (git commit -m "chore: atualiza cards do perfil" && git push)
