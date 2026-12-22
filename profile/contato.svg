@@ -8,11 +8,14 @@
 .sans{font-family:'Grotesk',-apple-system,'Segoe UI',sans-serif}
 .mono{font-family:'Mono',ui-monospace,Consolas,monospace}
 </style>
-<rect x="0.5" y="0.5" width="879" height="239" rx="18" fill="#141414" stroke="#2e2e2e"/>
+<g transform="translate(0 0)">
+<path d="M18 0 H862 A18 18 0 0 1 880 18 V222 A18 18 0 0 1 862 240 H18 A18 18 0 0 1 0 222 V18 A18 18 0 0 1 18 0 Z" fill="#141414"/>
+<path d="M18.5 0.5 H861.5 M879.5 18.5 V221.5 M18.5 239.5 H861.5 M0.5 18.5 V221.5 M0.5 18.5 A18 18 0 0 1 18.5 0.5 M861.5 0.5 A18 18 0 0 1 879.5 18.5 M879.5 221.5 A18 18 0 0 1 861.5 239.5 M18.5 239.5 A18 18 0 0 1 0.5 221.5" fill="none" stroke="#2e2e2e"/>
 <text x="48" y="96" class="titulo" font-size="64" font-weight="400" fill="#ececec" text-anchor="start">VAMOS CONVERSAR?</text>
 <text x="48" y="136" class="sans" font-size="18" font-weight="400" fill="#a3a3a3" text-anchor="start">Sobre Java, Spring, back-end ou aquele bug que não sai da cabeça.</text>
 <rect x="48" y="164" width="136" height="48" rx="24" fill="#f0a03c"/>
 <rect x="66" y="177" width="22" height="22" rx="5" fill="#1a1a1a"/>
 <text x="77" y="194" class="sans" font-size="14" font-weight="500" fill="#f0a03c" text-anchor="middle">in</text>
 <text x="100" y="194.5" class="sans" font-size="16" font-weight="500" fill="#1a1a1a" text-anchor="start">LinkedIn</text>
+</g>
 </svg>

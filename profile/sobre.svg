@@ -8,10 +8,13 @@
 .sans{font-family:'Grotesk',-apple-system,'Segoe UI',sans-serif}
 .mono{font-family:'Mono',ui-monospace,Consolas,monospace}
 </style>
-<rect x="0.5" y="0.5" width="879" height="213" rx="18" fill="#141414" stroke="#2e2e2e"/>
+<g transform="translate(0 0)">
+<path d="M18 0 H862 A18 18 0 0 1 880 18 V196 A18 18 0 0 1 862 214 H18 A18 18 0 0 1 0 196 V18 A18 18 0 0 1 18 0 Z" fill="#141414"/>
+<path d="M18.5 0.5 H861.5 M879.5 18.5 V195.5 M18.5 213.5 H861.5 M0.5 18.5 V195.5 M0.5 18.5 A18 18 0 0 1 18.5 0.5 M861.5 0.5 A18 18 0 0 1 879.5 18.5 M879.5 195.5 A18 18 0 0 1 861.5 213.5 M18.5 213.5 A18 18 0 0 1 0.5 195.5" fill="none" stroke="#2e2e2e"/>
 <text x="40" y="56" class="sans" font-size="17" font-weight="400" fill="#ececec" text-anchor="start">Sou estudante de Engenharia de Software e construo APIs REST com Java e Spring Boot.</text>
 <text x="40" y="86" class="sans" font-size="17" font-weight="400" fill="#ececec" text-anchor="start">Gosto de entender o porquê de cada decisão: por que a regra vai no banco e não só no</text>
 <text x="40" y="116" class="sans" font-size="17" font-weight="400" fill="#ececec" text-anchor="start">código, por que um erro nunca pode vazar o SQL, por que o contrato da API vem antes.</text>
 <text x="40" y="146" class="sans" font-size="17" font-weight="400" fill="#ececec" text-anchor="start">Meu foco é o back-end, com o objetivo de me tornar full stack: o front vem junto.</text>
 <text x="40" y="176" class="sans" font-size="17" font-weight="400" fill="#a3a3a3" text-anchor="start">Hoje estudo Spring Security e JWT, com segurança andando junto em cada projeto.</text>
+</g>
 </svg>

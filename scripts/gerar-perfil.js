@@ -171,11 +171,50 @@ const ESTILO = `<style>
 .mono{font-family:'Mono',ui-monospace,Consolas,monospace}
 </style>`;
 
-function svg(largura, altura, rotulo, conteudo) {
-    return `<svg xmlns="http://www.w3.org/2000/svg" width="${largura}" height="${altura}" viewBox="0 0 ${largura} ${altura}" role="img" aria-label="${escaparXml(rotulo)}">
+// Contorno de um cartão em que cada lado pode ficar "aberto" (sem borda, colado no vizinho).
+// Um canto só é arredondado quando os dois lados que se encontram nele estão fechados.
+function contornoDoCartao(largura, altura, aberto = {}, raio = 18) {
+    const { cima = false, baixo = false, esquerda = false, direita = false } = aberto;
+    const r = {
+        se: !cima && !esquerda ? raio : 0,
+        sd: !cima && !direita ? raio : 0,
+        id: !baixo && !direita ? raio : 0,
+        ie: !baixo && !esquerda ? raio : 0
+    };
+    const arco = (raioDoCanto, x, y) => (raioDoCanto ? ` A${raioDoCanto} ${raioDoCanto} 0 0 1 ${x} ${y}` : ` L${x} ${y}`);
+
+    const fundo = `M${r.se} 0 H${largura - r.sd}${arco(r.sd, largura, r.sd)} V${altura - r.id}${arco(r.id, largura - r.id, altura)}`
+        + ` H${r.ie}${arco(r.ie, 0, altura - r.ie)} V${r.se}${arco(r.se, r.se, 0)} Z`;
+
+    // a borda fica meio pixel para dentro; lado aberto não é desenhado e os vizinhos vão até a ponta
+    const x0 = 0.5, y0 = 0.5, x1 = largura - 0.5, y1 = altura - 0.5;
+    const partes = [];
+    if (!cima) partes.push(`M${esquerda ? 0 : x0 + r.se} ${y0} H${direita ? largura : x1 - r.sd}`);
+    if (!direita) partes.push(`M${x1} ${cima ? 0 : y0 + r.sd} V${baixo ? altura : y1 - r.id}`);
+    if (!baixo) partes.push(`M${esquerda ? 0 : x0 + r.ie} ${y1} H${direita ? largura : x1 - r.id}`);
+    if (!esquerda) partes.push(`M${x0} ${cima ? 0 : y0 + r.se} V${baixo ? altura : y1 - r.ie}`);
+    if (r.se) partes.push(`M${x0} ${y0 + r.se} A${r.se} ${r.se} 0 0 1 ${x0 + r.se} ${y0}`);
+    if (r.sd) partes.push(`M${x1 - r.sd} ${y0} A${r.sd} ${r.sd} 0 0 1 ${x1} ${y0 + r.sd}`);
+    if (r.id) partes.push(`M${x1} ${y1 - r.id} A${r.id} ${r.id} 0 0 1 ${x1 - r.id} ${y1}`);
+    if (r.ie) partes.push(`M${x0 + r.ie} ${y1} A${r.ie} ${r.ie} 0 0 1 ${x0} ${y1 - r.ie}`);
+
+    return `<path d="${fundo}" fill="${CORES.fundo}"/>\n<path d="${partes.join(" ")}" fill="none" stroke="${CORES.linha}"/>`;
+}
+
+// "respiro" é uma faixa transparente em volta do cartão. Como as imagens ficam grudadas no README,
+// é ela que vira o espacinho entre um cartão e o seguinte (título e conteúdo, ou um projeto e outro).
+const RESPIRO = 8;
+
+function svg(largura, altura, rotulo, conteudo, aberto = {}, respiro = {}) {
+    const { baixo = 0, esquerda = 0, direita = 0 } = respiro;
+    const larguraTotal = largura + esquerda + direita;
+    const alturaTotal = altura + baixo;
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${larguraTotal}" height="${alturaTotal}" viewBox="0 0 ${larguraTotal} ${alturaTotal}" role="img" aria-label="${escaparXml(rotulo)}">
 ${ESTILO}
-<rect x="0.5" y="0.5" width="${largura - 1}" height="${altura - 1}" rx="18" fill="${CORES.fundo}" stroke="${CORES.linha}"/>
+<g transform="translate(${esquerda} 0)">
+${contornoDoCartao(largura, altura, aberto)}
 ${conteudo}
+</g>
 </svg>
 `;
 }
@@ -242,22 +281,9 @@ function gerarCabecalho() {
         `<line x1="48" y1="234" x2="${LARGURA - 48}" y2="234" stroke="${CORES.linha}"/>`,
         `<text x="48" y="280" class="sans" font-size="22" fill="${CORES.texto}"><tspan fill="${CORES.laranja}">“</tspan>${escaparXml(frase)}<tspan fill="${CORES.laranja}">”</tspan></text>`
     ].join("\n");
-    return svgAberto(LARGURA, ALTURA_CABECALHO, `${nome}: ${cargo}. ${estudo}.`, conteudo);
+    return svg(LARGURA, ALTURA_CABECALHO, `${nome}: ${cargo}. ${estudo}.`, conteudo, { baixo: true });
 }
 
-// Mesmo fundo do svg(), mas só com os cantos de cima arredondados e sem a borda de baixo:
-// a barra de botões logo abaixo fecha o cartão
-function svgAberto(largura, altura, rotulo, conteudo) {
-    const r = 18;
-    const contorno = `M0.5 ${altura} V${r + 0.5} A${r} ${r} 0 0 1 ${r + 0.5} 0.5 H${largura - r - 0.5} A${r} ${r} 0 0 1 ${largura - 0.5} ${r + 0.5} V${altura}`;
-    return `<svg xmlns="http://www.w3.org/2000/svg" width="${largura}" height="${altura}" viewBox="0 0 ${largura} ${altura}" role="img" aria-label="${escaparXml(rotulo)}">
-${ESTILO}
-<path d="${contorno} Z" fill="${CORES.fundo}"/>
-<path d="${contorno}" fill="none" stroke="${CORES.linha}"/>
-${conteudo}
-</svg>
-`;
-}
 
 function gerarTitulo(chave) {
     const nome = TITULOS[chave].toUpperCase();
@@ -267,7 +293,7 @@ function gerarTitulo(chave) {
         texto(48, 52, nome, { tamanho: 40, classe: "titulo" }),
         `<line x1="${Math.round(fimDoTexto + 16)}" y1="38" x2="${LARGURA - 28}" y2="38" stroke="${CORES.linha}"/>`
     ].join("\n");
-    return svg(LARGURA, 76, TITULOS[chave], conteudo);
+    return svg(LARGURA, 76, TITULOS[chave], conteudo, {}, { baixo: RESPIRO });
 }
 
 // ---------------------------------------------------------------------------
@@ -498,18 +524,30 @@ const ILUSTRACOES = {
     terminal: ilustracaoTerminal
 };
 
-function gerarProjeto(projeto) {
+// Os projetos ficam em 2 colunas, cada um no seu cartão. Cada imagem ocupa metade da largura;
+// o respiro fica do lado de dentro (metade em cada cartão) e embaixo, menos na última linha.
+function gerarProjeto(projeto, posicao, total) {
     const { nome, tipo, descricao, tecnologias, ilustracao } = projeto;
+    const coluna = posicao % 2;
+    const ultimaLinha = Math.floor(posicao / 2) === Math.floor((total - 1) / 2);
+    const largura = LARGURA / 2 - RESPIRO / 2;
     const conteudo = [
-        moldura(16, 16, 398, 150),
+        moldura(16, 16, largura - 32, 150),
+        `<g transform="translate(${(largura - 430) / 2} 0)">`,
         ILUSTRACOES[ilustracao](16, 16),
+        "</g>",
         texto(28, 214, nome.toUpperCase(), { tamanho: 32, classe: "titulo" }),
-        texto(402, 210, tipo, { tamanho: 12, cor: CORES.textoSuave, ancora: "end" }),
+        texto(largura - 28, 210, tipo, { tamanho: 12, cor: CORES.textoSuave, ancora: "end" }),
         texto(28, 244, descricao[0], { tamanho: 14, cor: CORES.textoSuave }),
         texto(28, 266, descricao[1], { tamanho: 14, cor: CORES.textoSuave }),
         etiquetas(28, 288, tecnologias)
     ].join("\n");
-    return svg(430, 340, `${nome}: ${descricao.join(" ")}`, conteudo);
+    const respiro = {
+        baixo: ultimaLinha ? 0 : RESPIRO,
+        esquerda: coluna === 1 ? RESPIRO / 2 : 0,
+        direita: coluna === 0 ? RESPIRO / 2 : 0
+    };
+    return svg(largura, 340, `${nome}: ${descricao.join(" ")}`, conteudo, {}, respiro);
 }
 
 // ---------------------------------------------------------------------------
@@ -524,7 +562,7 @@ BOTOES.forEach((botao, i) => salvar(botao.arquivo, gerarBotao(botao, i, BOTOES.l
 Object.keys(TITULOS).forEach((chave) => salvar(`titulo-${chave.replace(/[A-Z]/g, (letra) => `-${letra.toLowerCase()}`)}`, gerarTitulo(chave)));
 salvar("sobre", gerarSobre());
 salvar(DESTAQUE.arquivo, gerarDestaque());
-PROJETOS.forEach((projeto) => salvar(projeto.arquivo, gerarProjeto(projeto)));
+PROJETOS.forEach((projeto, i) => salvar(projeto.arquivo, gerarProjeto(projeto, i, PROJETOS.length)));
 salvar("stack", gerarStack(STACK));
 salvar("em-breve", gerarStack(EM_BREVE));
 salvar("contato", gerarContato());

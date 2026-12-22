@@ -5,7 +5,7 @@ const { writeFileSync, mkdirSync, readFileSync } = require("fs");
 const { join } = require("path");
 
 const CORES = {
-    fundo: "#1c1c1c",
+    fundo: "#141414",
     borda: "#2e2e2e",
     trilho: "#2a2a2a",
     texto: "#ececec",
@@ -31,7 +31,7 @@ const CORES_RESERVA = ["#4cd964", "#e6c07b", "#5fd4c4", "#d98ad6"];
 const FONTE = "'Grotesk', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif";
 const NUMEROS = "'Bebas', Impact, sans-serif";
 const MONO = "'Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
-const LARGURA = 800;
+const LARGURA = 880;
 
 function lerConfig() {
     try {
@@ -134,10 +134,14 @@ function estiloDasFontes() {
 </style>`;
 }
 
-function cartao(altura, titulo, conteudo) {
-    return `<svg xmlns="http://www.w3.org/2000/svg" width="${LARGURA}" height="${altura}" viewBox="0 0 ${LARGURA} ${altura}">
+// Os cards de atividade ficam empilhados: cada um no seu cartão, com uma faixa transparente
+// embaixo (o respiro) que vira o espacinho até o próximo, já que as imagens ficam grudadas no README
+const RESPIRO = 8;
+
+function cartao(altura, titulo, conteudo, respiro = RESPIRO) {
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${LARGURA}" height="${altura + respiro}" viewBox="0 0 ${LARGURA} ${altura + respiro}">
   ${estiloDasFontes()}
-  <rect x="0.5" y="0.5" width="${LARGURA - 1}" height="${altura - 1}" rx="14" fill="${CORES.fundo}" stroke="${CORES.borda}"/>
+  <rect x="0.5" y="0.5" width="${LARGURA - 1}" height="${altura - 1}" rx="18" fill="${CORES.fundo}" stroke="${CORES.borda}"/>
   <text x="28" y="40" font-family="${MONO}" font-size="14" fill="${CORES.laranja}">${escaparXml(titulo)}</text>
 ${conteudo}
 </svg>
@@ -416,7 +420,7 @@ ${voo.sombra}
 ${voo.aviao}
   <line x1="28" y1="370" x2="${LARGURA - 28}" y2="370" stroke="${CORES.borda}"/>
 ${rodape}`;
-    return cartao(altura, "// cidade de commits", conteudo);
+    return cartao(altura, "// cidade de commits", conteudo, 0);
 }
 
 function salvar(nome, conteudo) {

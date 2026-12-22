@@ -8,12 +8,14 @@
 .sans{font-family:'Grotesk',-apple-system,'Segoe UI',sans-serif}
 .mono{font-family:'Mono',ui-monospace,Consolas,monospace}
 </style>
-<path d="M0.5 304 V18.5 A18 18 0 0 1 18.5 0.5 H861.5 A18 18 0 0 1 879.5 18.5 V304 Z" fill="#141414"/>
-<path d="M0.5 304 V18.5 A18 18 0 0 1 18.5 0.5 H861.5 A18 18 0 0 1 879.5 18.5 V304" fill="none" stroke="#2e2e2e"/>
+<g transform="translate(0 0)">
+<path d="M18 0 H862 A18 18 0 0 1 880 18 V304 L880 304 H0 L0 304 V18 A18 18 0 0 1 18 0 Z" fill="#141414"/>
+<path d="M18.5 0.5 H861.5 M879.5 18.5 V304 M0.5 18.5 V304 M0.5 18.5 A18 18 0 0 1 18.5 0.5 M861.5 0.5 A18 18 0 0 1 879.5 18.5" fill="none" stroke="#2e2e2e"/>
 <rect x="48" y="52" width="132" height="132" rx="31.68" fill="#f0a03c"/><text x="114" y="144.39999999999998" class="titulo" font-size="73.92" font-weight="400" fill="#1a1a1a" text-anchor="middle">FG</text>
 <text x="212" y="128" class="titulo" font-size="86" font-weight="400" fill="#ececec" text-anchor="start">FILIPE GABRIEL</text>
 <text x="214" y="166" class="sans" font-size="21" font-weight="500" fill="#f0a03c" text-anchor="start">Desenvolvedor back-end Java e Spring Boot</text>
 <text x="214" y="196" class="sans" font-size="16" font-weight="400" fill="#a3a3a3" text-anchor="start">Engenharia de Software, 5º período</text>
 <line x1="48" y1="234" x2="832" y2="234" stroke="#2e2e2e"/>
 <text x="48" y="280" class="sans" font-size="22" fill="#ececec"><tspan fill="#f0a03c">“</tspan>Entender o porquê antes de escrever o código.<tspan fill="#f0a03c">”</tspan></text>
+</g>
 </svg>
