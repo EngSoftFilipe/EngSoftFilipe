@@ -25,6 +25,7 @@ const CORES = {
 };
 
 const LARGURA = 880;
+const ALTURA_CABECALHO = 304;
 
 // ---------------------------------------------------------------------------
 // Dados
@@ -125,7 +126,7 @@ const STACK = [
     ["postgresql", "mysql", "mongodb", "flyway", "docker", "git", "github", "intellij", "postman"]
 ];
 
-// Botões logo abaixo do cabeçalho (cada um vira uma imagem separada, para cada link funcionar)
+// Botões da barra que fecha o cabeçalho (cada um vira uma imagem separada, para cada link funcionar)
 const BOTOES = [
     { arquivo: "botao-portfolio", texto: "Portfólio", icone: "monograma", destaque: true },
     { arquivo: "botao-linkedin", texto: "LinkedIn", icone: "linkedin" },
@@ -241,7 +242,21 @@ function gerarCabecalho() {
         `<line x1="48" y1="234" x2="${LARGURA - 48}" y2="234" stroke="${CORES.linha}"/>`,
         `<text x="48" y="280" class="sans" font-size="22" fill="${CORES.texto}"><tspan fill="${CORES.laranja}">“</tspan>${escaparXml(frase)}<tspan fill="${CORES.laranja}">”</tspan></text>`
     ].join("\n");
-    return svg(LARGURA, 320, `${nome}: ${cargo}. ${estudo}.`, conteudo);
+    return svgAberto(LARGURA, ALTURA_CABECALHO, `${nome}: ${cargo}. ${estudo}.`, conteudo);
+}
+
+// Mesmo fundo do svg(), mas só com os cantos de cima arredondados e sem a borda de baixo:
+// a barra de botões logo abaixo fecha o cartão
+function svgAberto(largura, altura, rotulo, conteudo) {
+    const r = 18;
+    const contorno = `M0.5 ${altura} V${r + 0.5} A${r} ${r} 0 0 1 ${r + 0.5} 0.5 H${largura - r - 0.5} A${r} ${r} 0 0 1 ${largura - 0.5} ${r + 0.5} V${altura}`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${largura}" height="${altura}" viewBox="0 0 ${largura} ${altura}" role="img" aria-label="${escaparXml(rotulo)}">
+${ESTILO}
+<path d="${contorno} Z" fill="${CORES.fundo}"/>
+<path d="${contorno}" fill="none" stroke="${CORES.linha}"/>
+${conteudo}
+</svg>
+`;
 }
 
 function gerarTitulo(chave) {
@@ -295,20 +310,60 @@ function gerarContato() {
     return svg(LARGURA, 240, `${titulo} ${frase}`, conteudo);
 }
 
-function gerarBotao({ texto: rotulo, icone, destaque }) {
-    const altura = 48;
-    const largura = Math.round(72 + larguraAproximada(rotulo, 16, 0.5));
-    const fundo = destaque ? CORES.laranja : CORES.fundo;
+// Os botões formam a barra que fecha o cabeçalho (imagens separadas, para cada link funcionar).
+// Ficam juntos à esquerda, alinhados com o conteúdo do cabeçalho, com um respiro pequeno entre eles:
+// cada pedaço da barra tem a largura do seu botão; o último estica até o fim e leva o canto da direita.
+const MARGEM_BARRA = 48;
+const RESPIRO_BOTOES = 5; // metade do espaço entre dois botões (fica um de cada lado)
+
+function larguraDaPilula(rotulo) {
+    return Math.round(72 + larguraAproximada(rotulo, 16, 0.5));
+}
+
+function larguraDoPedaco(posicao) {
+    const pilula = larguraDaPilula(BOTOES[posicao].texto);
+    if (posicao === 0) return MARGEM_BARRA + pilula + RESPIRO_BOTOES;
+    if (posicao < BOTOES.length - 1) return RESPIRO_BOTOES + pilula + RESPIRO_BOTOES;
+    const ocupado = BOTOES.slice(0, -1).reduce((soma, _, i) => soma + larguraDoPedaco(i), 0);
+    return LARGURA - ocupado;
+}
+
+function gerarBotao({ texto: rotulo, icone, destaque }, posicao, total) {
+    const largura = larguraDoPedaco(posicao);
+    const altura = 84;
+    const r = 18;
+    const primeiro = posicao === 0;
+    const ultimo = posicao === total - 1;
+    const baixo = altura - 0.5;
+
+    const contorno = [
+        primeiro ? `M0.5 0 V${baixo - r} A${r} ${r} 0 0 0 ${r + 0.5} ${baixo}` : `M0 ${baixo}`,
+        ultimo ? `H${largura - r - 0.5} A${r} ${r} 0 0 0 ${largura - 0.5} ${baixo - r} V0` : `H${largura}`
+    ].join(" ");
+    const fundo = primeiro
+        ? `M0 0 H${largura} V${altura} H${r + 0.5} A${r} ${r} 0 0 1 0 ${altura - r} Z`
+        : ultimo
+            ? `M0 0 H${largura} V${altura - r} A${r} ${r} 0 0 1 ${largura - r} ${altura} H0 Z`
+            : `M0 0 H${largura} V${altura} H0 Z`;
+
+    const alturaPilula = 46;
+    const larguraPilula = larguraDaPilula(rotulo);
+    const px = primeiro ? MARGEM_BARRA : RESPIRO_BOTOES;
+    const py = Math.round((altura - alturaPilula) / 2) - 6;
+    const corFundo = destaque ? CORES.laranja : CORES.superficie;
     const corTexto = destaque ? CORES.escuroNoLaranja : CORES.texto;
     const desenhoIcone = icone === "monograma"
-        ? `<rect x="18" y="13" width="22" height="22" rx="6" fill="${CORES.escuroNoLaranja}"/>`
-            + texto(29, 30, CABECALHO.iniciais, { tamanho: 14, classe: "titulo", cor: CORES.laranja, ancora: "middle" })
-        : `<image x="18" y="13" width="22" height="22" href="data:image/svg+xml;base64,${emBase64("assets", "icons", `${icone}.svg`)}"/>`;
+        ? `<rect x="${px + 18}" y="${py + 12}" width="22" height="22" rx="6" fill="${CORES.escuroNoLaranja}"/>`
+            + texto(px + 29, py + 29, CABECALHO.iniciais, { tamanho: 14, classe: "titulo", cor: CORES.laranja, ancora: "middle" })
+        : `<image x="${px + 18}" y="${py + 12}" width="22" height="22" href="data:image/svg+xml;base64,${emBase64("assets", "icons", `${icone}.svg`)}"/>`;
+
     return `<svg xmlns="http://www.w3.org/2000/svg" width="${largura}" height="${altura}" viewBox="0 0 ${largura} ${altura}" role="img" aria-label="${escaparXml(rotulo)}">
 ${ESTILO}
-<rect x="0.5" y="0.5" width="${largura - 1}" height="${altura - 1}" rx="${altura / 2}" fill="${fundo}" stroke="${destaque ? CORES.laranja : CORES.linha}"/>
+<path d="${fundo}" fill="${CORES.fundo}"/>
+<path d="${contorno}" fill="none" stroke="${CORES.linha}"/>
+<rect x="${px + 0.5}" y="${py + 0.5}" width="${larguraPilula - 1}" height="${alturaPilula - 1}" rx="${alturaPilula / 2}" fill="${corFundo}" stroke="${destaque ? CORES.laranja : CORES.linha}"/>
 ${desenhoIcone}
-${texto(52, 30.5, rotulo, { tamanho: 16, peso: 500, cor: corTexto })}
+${texto(px + 52, py + 29.5, rotulo, { tamanho: 16, peso: 500, cor: corTexto })}
 </svg>
 `;
 }
@@ -464,7 +519,7 @@ mkdirSync(SAIDA, { recursive: true });
 const salvar = (nome, conteudo) => writeFileSync(join(SAIDA, `${nome}.svg`), conteudo);
 
 salvar("cabecalho", gerarCabecalho());
-BOTOES.forEach((botao) => salvar(botao.arquivo, gerarBotao(botao)));
+BOTOES.forEach((botao, i) => salvar(botao.arquivo, gerarBotao(botao, i, BOTOES.length)));
 // emBreve vira titulo-em-breve.svg
 Object.keys(TITULOS).forEach((chave) => salvar(`titulo-${chave.replace(/[A-Z]/g, (letra) => `-${letra.toLowerCase()}`)}`, gerarTitulo(chave)));
 salvar("sobre", gerarSobre());
