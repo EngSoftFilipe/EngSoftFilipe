@@ -9,29 +9,29 @@
   <clipPath id="barra"><rect x="28" y="62" width="744" height="12" rx="6"/></clipPath>
   <rect x="28" y="62" width="744" height="12" rx="6" fill="#2a2a2a"/>
   <g clip-path="url(#barra)">
-    <rect x="28" y="62" width="429" height="12" fill="#ff5a5f"/>
-    <rect x="457" y="62" width="123" height="12" fill="#f0a03c"/>
-    <rect x="580" y="62" width="86" height="12" fill="#f7df1e"/>
-    <rect x="666" y="62" width="76" height="12" fill="#6f42c1"/>
-    <rect x="742" y="62" width="29" height="12" fill="#8a8a8a"/>
-    <rect x="771" y="62" width="1" height="12" fill="#4aa3e8"/>
+    <rect x="28" y="62" width="403" height="12" fill="#ff5a5f"/>
+    <rect x="431" y="62" width="125" height="12" fill="#f7df1e"/>
+    <rect x="556" y="62" width="116" height="12" fill="#f0a03c"/>
+    <rect x="672" y="62" width="71" height="12" fill="#6f42c1"/>
+    <rect x="743" y="62" width="27" height="12" fill="#8a8a8a"/>
+    <rect x="770" y="62" width="2" height="12" fill="#4aa3e8"/>
   </g>
   <circle cx="34" cy="103" r="6" fill="#ff5a5f"/>
   <text x="48" y="108" font-family="'Grotesk', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#ececec">Java</text>
-  <text x="252" y="108" text-anchor="end" font-family="'Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#a3a3a3">57.6%</text>
-  <circle cx="282" cy="103" r="6" fill="#f0a03c"/>
-  <text x="296" y="108" font-family="'Grotesk', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#ececec">HTML</text>
-  <text x="500" y="108" text-anchor="end" font-family="'Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#a3a3a3">16.5%</text>
-  <circle cx="530" cy="103" r="6" fill="#f7df1e"/>
-  <text x="544" y="108" font-family="'Grotesk', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#ececec">JavaScript</text>
-  <text x="748" y="108" text-anchor="end" font-family="'Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#a3a3a3">11.6%</text>
+  <text x="252" y="108" text-anchor="end" font-family="'Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#a3a3a3">54.2%</text>
+  <circle cx="282" cy="103" r="6" fill="#f7df1e"/>
+  <text x="296" y="108" font-family="'Grotesk', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#ececec">JavaScript</text>
+  <text x="500" y="108" text-anchor="end" font-family="'Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#a3a3a3">16.7%</text>
+  <circle cx="530" cy="103" r="6" fill="#f0a03c"/>
+  <text x="544" y="108" font-family="'Grotesk', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#ececec">HTML</text>
+  <text x="748" y="108" text-anchor="end" font-family="'Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#a3a3a3">15.5%</text>
   <circle cx="34" cy="131" r="6" fill="#6f42c1"/>
   <text x="48" y="136" font-family="'Grotesk', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#ececec">CSS</text>
-  <text x="252" y="136" text-anchor="end" font-family="'Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#a3a3a3">10.2%</text>
+  <text x="252" y="136" text-anchor="end" font-family="'Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#a3a3a3">9.6%</text>
   <circle cx="282" cy="131" r="6" fill="#8a8a8a"/>
   <text x="296" y="136" font-family="'Grotesk', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#ececec">C</text>
-  <text x="500" y="136" text-anchor="end" font-family="'Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#a3a3a3">3.9%</text>
+  <text x="500" y="136" text-anchor="end" font-family="'Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#a3a3a3">3.7%</text>
   <circle cx="530" cy="131" r="6" fill="#4aa3e8"/>
   <text x="544" y="136" font-family="'Grotesk', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#ececec">TypeScript</text>
-  <text x="748" y="136" text-anchor="end" font-family="'Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#a3a3a3">0.3%</text>
+  <text x="748" y="136" text-anchor="end" font-family="'Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#a3a3a3">0.2%</text>
 </svg>
