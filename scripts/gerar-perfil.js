@@ -1,8 +1,9 @@
-// Gera os SVGs do README do perfil (profile/*.svg) com as cores e fontes do portfólio
+// Gera os SVGs do README do perfil (profile/*.svg)
 // Uso: node scripts/gerar-perfil.js
-// Para mudar um texto, edite os dados abaixo e rode o script de novo
+// Para mudar um texto, edite os dados abaixo e rode o script de novo.
+// Para usar uma foto no cabeçalho, coloque o arquivo em assets/img/avatar.jpg (ou .png)
 
-const { writeFileSync, mkdirSync, readFileSync } = require("fs");
+const { writeFileSync, mkdirSync, readFileSync, existsSync } = require("fs");
 const { join } = require("path");
 
 const RAIZ = join(__dirname, "..");
@@ -11,13 +12,19 @@ const SAIDA = join(RAIZ, "profile");
 const CORES = {
     fundo: "#141414",
     superficie: "#1c1c1c",
+    superficie2: "#242424",
     linha: "#2e2e2e",
     texto: "#ececec",
     textoSuave: "#a3a3a3",
+    textoApagado: "#6b6b6b",
     laranja: "#f0a03c",
     verde: "#4cd964",
-    vermelho: "#ff5a5f"
+    azul: "#4aa3e8",
+    vermelho: "#ff5a5f",
+    escuroNoLaranja: "#1a1a1a"
 };
+
+const LARGURA = 880;
 
 // ---------------------------------------------------------------------------
 // Dados
@@ -25,19 +32,30 @@ const CORES = {
 
 const CABECALHO = {
     nome: "Filipe Gabriel",
-    linhas: [
-        "Desenvolvedor back-end Java e Spring Boot",
-        "Engenharia de Software na Estácio, conclusão em 2028"
-    ],
-    // Uma troca HTTP de mentira, no estilo das APIs que eu construo
-    requisicao: "GET /filipe",
-    resposta: "200 OK",
-    corpo: [
-        ["foco", "APIs REST em Java"],
-        ["estudando", "Spring Security"],
-        ["objetivo", "engenheiro de software"]
-    ]
+    iniciais: "FG",
+    cargo: "Desenvolvedor back-end Java e Spring Boot",
+    estudo: "Engenharia de Software, 5º período",
+    frase: "Entender o porquê antes de escrever o código."
 };
+
+const TITULOS = {
+    sobre: "Sobre",
+    destaque: "Projeto em destaque",
+    projetos: "Outros projetos",
+    stack: "Stack",
+    emBreve: "Em breve",
+    atividade: "Atividade",
+    contato: "Contato"
+};
+
+// Cada item é uma linha (quebra feita à mão, porque SVG não quebra texto sozinho)
+const SOBRE = [
+    "Sou estudante de Engenharia de Software e construo APIs REST com Java e Spring Boot.",
+    "Gosto de entender o porquê de cada decisão: por que a regra vai no banco e não só no",
+    "código, por que um erro nunca pode vazar o SQL, por que o contrato da API vem antes.",
+    "Meu foco é o back-end, com o objetivo de me tornar full stack: o front vem junto.",
+    "Hoje estudo Spring Security e JWT, com segurança andando junto em cada projeto."
+];
 
 const DESTAQUE = {
     arquivo: "projeto-study-record",
@@ -51,11 +69,17 @@ const DESTAQUE = {
         "Contrato da API documentado antes do código"
     ],
     // Respostas reais da API, testadas no Postman
-    trocas: [
-        ["POST", "/study-sessions", "201", "Created"],
-        ["POST", "/study-sessions", "409", "Conflict"],
-        ["GET", "/study-sessions/abc", "400", "Bad Request"],
-        ["DELETE", "/study-sessions/{id}", "204", "No Content"]
+    requisicoes: [
+        ["POST", "/study-sessions", "201"],
+        ["POST", "/study-sessions", "409"],
+        ["GET", "/study-sessions/abc", "400"],
+        ["DELETE", "/study-sessions/{id}", "204"]
+    ],
+    respostaAberta: 1,
+    corpoResposta: [
+        ["title", "\"Conflict\""],
+        ["status", "409"],
+        ["detail", "\"Já existe uma sessão registrada nesta data.\""]
     ],
     tecnologias: ["Java 21", "Spring Boot 4", "PostgreSQL", "Flyway", "Docker"]
 };
@@ -65,43 +89,59 @@ const PROJETOS = [
         arquivo: "projeto-spring-data-jpa",
         nome: "spring-data-jpa",
         tipo: "Projeto de curso",
-        descricao: [
-            "API de uma livraria com autores e livros:",
-            "JPA, MapStruct e erros tratados no handler global."
-        ],
-        tecnologias: ["Spring Data JPA", "MapStruct", "PostgreSQL"]
+        descricao: ["API de uma livraria com autores e livros:", "JPA, MapStruct e handler global de erros."],
+        tecnologias: ["Spring Data JPA", "MapStruct"],
+        ilustracao: "diagrama"
     },
     {
         arquivo: "projeto-products-api",
         nome: "products-api",
         tipo: "Projeto de curso",
-        descricao: [
-            "Minha primeira API REST com Spring Boot:",
-            "camadas, JPA, injeção de dependência e testes."
-        ],
-        tecnologias: ["Spring Boot", "JPA", "JUnit"]
+        descricao: ["Minha primeira API REST com Spring Boot:", "camadas, JPA, injeção de dependência e testes."],
+        tecnologias: ["Spring Boot", "JUnit"],
+        ilustracao: "endpoints"
     },
     {
         arquivo: "projeto-exercicios-sb",
         nome: "exercicios-sb",
         tipo: "Projeto de curso",
-        descricao: [
-            "CRUD de produtos com páginas em HTML, CSS",
-            "e JavaScript consumindo a API."
-        ],
-        tecnologias: ["Spring Boot", "JavaScript", "HTML e CSS"]
+        descricao: ["CRUD de produtos com páginas em HTML, CSS", "e JavaScript consumindo a API."],
+        tecnologias: ["Spring Boot", "JavaScript"],
+        ilustracao: "navegador"
     },
     {
         arquivo: "projeto-campo-minado",
         nome: "campo-minado",
         tipo: "Projeto de curso",
-        descricao: [
-            "Campo minado jogado no terminal, com",
-            "orientação a objetos e testes em JUnit."
-        ],
-        tecnologias: ["Java", "JUnit", "Stream API"]
+        descricao: ["Campo minado jogado no terminal, com", "orientação a objetos e testes em JUnit."],
+        tecnologias: ["Java", "JUnit"],
+        ilustracao: "terminal"
     }
 ];
+
+// Em ordem de prioridade: stack Java, front-end, banco de dados e ferramentas
+const STACK = [
+    ["java", "spring", "hibernate", "maven", "junit", "html5", "css3", "javascript"],
+    ["postgresql", "mysql", "mongodb", "flyway", "docker", "git", "github", "intellij", "postman"]
+];
+
+// Botões logo abaixo do cabeçalho (cada um vira uma imagem separada, para cada link funcionar)
+const BOTOES = [
+    { arquivo: "botao-portfolio", texto: "Portfólio", icone: "monograma", destaque: true },
+    { arquivo: "botao-linkedin", texto: "LinkedIn", icone: "linkedin" },
+    { arquivo: "botao-repositorios", texto: "Repositórios", icone: "github" }
+];
+
+// O que vem pela frente nos estudos
+const EM_BREVE = [
+    ["typescript", "angular", "react", "nodejs", "kubernetes", "aws"]
+];
+
+const CONTATO = {
+    titulo: "Vamos conversar?",
+    texto: "Sobre Java, Spring, back-end ou aquele bug que não sai da cabeça.",
+    botao: "LinkedIn"
+};
 
 // ---------------------------------------------------------------------------
 // Utilitários
@@ -115,23 +155,25 @@ function escaparXml(texto) {
         .replace(/"/g, "&quot;");
 }
 
-function fonteEmBase64(arquivo) {
-    return readFileSync(join(RAIZ, "assets", "fonts", arquivo)).toString("base64");
+function emBase64(...caminho) {
+    return readFileSync(join(RAIZ, ...caminho)).toString("base64");
 }
 
 // As fontes vão dentro do SVG, porque o GitHub não deixa a imagem carregar arquivos externos
 const ESTILO = `<style>
-@font-face{font-family:'Plex';font-weight:400;src:url(data:font/woff2;base64,${fonteEmBase64("ibm-plex-sans-latin-400-normal.woff2")}) format('woff2')}
-@font-face{font-family:'Plex';font-weight:500;src:url(data:font/woff2;base64,${fonteEmBase64("ibm-plex-sans-latin-500-normal.woff2")}) format('woff2')}
-@font-face{font-family:'Mono';font-weight:400;src:url(data:font/woff2;base64,${fonteEmBase64("jetbrains-mono-latin-400-normal.woff2")}) format('woff2')}
-.sans{font-family:'Plex',-apple-system,'Segoe UI',sans-serif}
+@font-face{font-family:'Bebas';src:url(data:font/woff2;base64,${emBase64("assets", "fonts", "bebas-neue-latin-400-normal.woff2")}) format('woff2')}
+@font-face{font-family:'Grotesk';font-weight:400;src:url(data:font/woff2;base64,${emBase64("assets", "fonts", "space-grotesk-latin-400-normal.woff2")}) format('woff2')}
+@font-face{font-family:'Grotesk';font-weight:500;src:url(data:font/woff2;base64,${emBase64("assets", "fonts", "space-grotesk-latin-500-normal.woff2")}) format('woff2')}
+@font-face{font-family:'Mono';src:url(data:font/woff2;base64,${emBase64("assets", "fonts", "jetbrains-mono-latin-400-normal.woff2")}) format('woff2')}
+.titulo{font-family:'Bebas',Impact,sans-serif;letter-spacing:0.5px}
+.sans{font-family:'Grotesk',-apple-system,'Segoe UI',sans-serif}
 .mono{font-family:'Mono',ui-monospace,Consolas,monospace}
 </style>`;
 
 function svg(largura, altura, rotulo, conteudo) {
     return `<svg xmlns="http://www.w3.org/2000/svg" width="${largura}" height="${altura}" viewBox="0 0 ${largura} ${altura}" role="img" aria-label="${escaparXml(rotulo)}">
 ${ESTILO}
-<rect x="0.5" y="0.5" width="${largura - 1}" height="${altura - 1}" rx="16" fill="${CORES.fundo}" stroke="${CORES.linha}"/>
+<rect x="0.5" y="0.5" width="${largura - 1}" height="${altura - 1}" rx="18" fill="${CORES.fundo}" stroke="${CORES.linha}"/>
 ${conteudo}
 </svg>
 `;
@@ -141,20 +183,24 @@ function texto(x, y, conteudo, { tamanho = 15, peso = 400, cor = CORES.texto, cl
     return `<text x="${x}" y="${y}" class="${classe}" font-size="${tamanho}" font-weight="${peso}" fill="${cor}" text-anchor="${ancora}">${escaparXml(conteudo)}</text>`;
 }
 
-// Largura aproximada do texto, só para posicionar as etiquetas de tecnologia
-function larguraAproximada(conteudo, tamanho) {
-    return conteudo.length * tamanho * 0.56;
+// Largura aproximada de um texto, usada só para posicionar etiquetas e linhas
+function larguraAproximada(conteudo, tamanho, fator = 0.56) {
+    return conteudo.length * tamanho * fator;
 }
 
 function etiquetas(x, y, lista) {
     let atual = x;
     return lista.map((item) => {
-        const largura = Math.round(larguraAproximada(item, 13) + 24);
-        const peca = `<rect x="${atual}" y="${y}" width="${largura}" height="26" rx="13" fill="none" stroke="${CORES.linha}"/>`
-            + texto(atual + largura / 2, y + 17.5, item, { tamanho: 13, cor: CORES.textoSuave, ancora: "middle" });
+        const largura = Math.round(larguraAproximada(item, 13, 0.55) + 26);
+        const peca = `<rect x="${atual}" y="${y}" width="${largura}" height="28" rx="14" fill="none" stroke="${CORES.linha}"/>`
+            + texto(atual + largura / 2, y + 18.5, item, { tamanho: 13, cor: CORES.textoSuave, ancora: "middle" });
         atual += largura + 8;
         return peca;
     }).join("\n");
+}
+
+function corDoMetodo(metodo) {
+    return { GET: CORES.verde, POST: CORES.laranja, PUT: CORES.azul, PATCH: CORES.azul, DELETE: CORES.vermelho }[metodo] || CORES.texto;
 }
 
 function corDoStatus(status) {
@@ -163,94 +209,269 @@ function corDoStatus(status) {
     return CORES.vermelho;
 }
 
+// Moldura escura onde ficam as ilustrações dos cards
+function moldura(x, y, largura, altura) {
+    return `<rect x="${x}" y="${y}" width="${largura}" height="${altura}" rx="12" fill="${CORES.superficie}" stroke="${CORES.linha}"/>`;
+}
+
 // ---------------------------------------------------------------------------
-// SVGs
+// Cabeçalho e títulos
 // ---------------------------------------------------------------------------
+
+function avatar(x, y, tamanho) {
+    const foto = ["avatar.jpg", "avatar.png"].find((nome) => existsSync(join(RAIZ, "assets", "img", nome)));
+    if (foto) {
+        const tipo = foto.endsWith(".png") ? "png" : "jpeg";
+        return `<clipPath id="recorte-avatar"><circle cx="${x + tamanho / 2}" cy="${y + tamanho / 2}" r="${tamanho / 2}"/></clipPath>
+<image x="${x}" y="${y}" width="${tamanho}" height="${tamanho}" preserveAspectRatio="xMidYMid slice" clip-path="url(#recorte-avatar)" href="data:image/${tipo};base64,${emBase64("assets", "img", foto)}"/>
+<circle cx="${x + tamanho / 2}" cy="${y + tamanho / 2}" r="${tamanho / 2 - 1}" fill="none" stroke="${CORES.laranja}" stroke-width="2"/>`;
+    }
+    // Sem foto: usa o monograma do portfólio
+    return `<rect x="${x}" y="${y}" width="${tamanho}" height="${tamanho}" rx="${tamanho * 0.24}" fill="${CORES.laranja}"/>`
+        + texto(x + tamanho / 2, y + tamanho * 0.7, CABECALHO.iniciais, { tamanho: tamanho * 0.56, classe: "titulo", cor: CORES.escuroNoLaranja, ancora: "middle" });
+}
 
 function gerarCabecalho() {
-    const { nome, linhas, requisicao, resposta, corpo } = CABECALHO;
-
-    const esquerda = [
-        texto(44, 96, nome, { tamanho: 46, peso: 500 }),
-        `<rect x="44" y="116" width="56" height="3" fill="${CORES.laranja}"/>`,
-        texto(44, 152, linhas[0], { tamanho: 19, cor: CORES.texto }),
-        texto(44, 180, linhas[1], { tamanho: 16, cor: CORES.textoSuave })
+    const { nome, cargo, estudo, frase } = CABECALHO;
+    const conteudo = [
+        avatar(48, 52, 132),
+        texto(212, 128, nome.toUpperCase(), { tamanho: 86, classe: "titulo" }),
+        texto(214, 166, cargo, { tamanho: 21, peso: 500, cor: CORES.laranja }),
+        texto(214, 196, estudo, { tamanho: 16, cor: CORES.textoSuave }),
+        `<line x1="48" y1="234" x2="${LARGURA - 48}" y2="234" stroke="${CORES.linha}"/>`,
+        `<text x="48" y="280" class="sans" font-size="22" fill="${CORES.texto}"><tspan fill="${CORES.laranja}">“</tspan>${escaparXml(frase)}<tspan fill="${CORES.laranja}">”</tspan></text>`
     ].join("\n");
-
-    // Painel da troca HTTP no lado direito
-    const px = 490;
-    const linhasCorpo = corpo.map(([chave, valor], i) => {
-        const virgula = i < corpo.length - 1 ? "," : "";
-        return `<text x="${px + 36}" y="${154 + i * 22}" class="mono" font-size="13" fill="${CORES.textoSuave}"><tspan fill="${CORES.laranja}">"${escaparXml(chave)}"</tspan>: "${escaparXml(valor)}"${virgula}</text>`;
-    }).join("\n");
-
-    const direita = [
-        `<rect x="${px}" y="32" width="346" height="196" rx="12" fill="${CORES.superficie}" stroke="${CORES.linha}"/>`,
-        `<text x="${px + 20}" y="64" class="mono" font-size="14" fill="${CORES.texto}"><tspan fill="${CORES.laranja}">GET</tspan> ${escaparXml(requisicao.replace("GET ", ""))}</text>`,
-        `<text x="${px + 20}" y="92" class="mono" font-size="14" fill="${CORES.verde}">${escaparXml(resposta)}</text>`,
-        `<line x1="${px + 20}" y1="108" x2="${px + 326}" y2="108" stroke="${CORES.linha}"/>`,
-        `<text x="${px + 20}" y="132" class="mono" font-size="13" fill="${CORES.textoSuave}">{</text>`,
-        linhasCorpo,
-        `<text x="${px + 20}" y="${154 + corpo.length * 22}" class="mono" font-size="13" fill="${CORES.textoSuave}">}</text>`
-    ].join("\n");
-
-    const rotulo = `${nome}: ${linhas.join(". ")}.`;
-    return svg(880, 260, rotulo, `${esquerda}\n${direita}`);
+    return svg(LARGURA, 320, `${nome}: ${cargo}. ${estudo}.`, conteudo);
 }
+
+function gerarTitulo(chave) {
+    const nome = TITULOS[chave].toUpperCase();
+    const fimDoTexto = 52 + larguraAproximada(nome, 40, 0.42);
+    const conteudo = [
+        `<rect x="28" y="22" width="6" height="32" rx="2" fill="${CORES.laranja}"/>`,
+        texto(48, 52, nome, { tamanho: 40, classe: "titulo" }),
+        `<line x1="${Math.round(fimDoTexto + 16)}" y1="38" x2="${LARGURA - 28}" y2="38" stroke="${CORES.linha}"/>`
+    ].join("\n");
+    return svg(LARGURA, 76, TITULOS[chave], conteudo);
+}
+
+// ---------------------------------------------------------------------------
+// Sobre, stack e contato
+// ---------------------------------------------------------------------------
+
+function gerarSobre() {
+    const linhas = SOBRE.map((linha, i) => texto(40, 56 + i * 30, linha, { tamanho: 17, cor: i === SOBRE.length - 1 ? CORES.textoSuave : CORES.texto }));
+    return svg(LARGURA, 64 + SOBRE.length * 30, SOBRE.join(" "), linhas.join("\n"));
+}
+
+function gerarStack(grupos) {
+    const tamanhoPeca = 64;
+    const espaco = 12;
+    const linhas = grupos.map((icones, linha) => {
+        const larguraLinha = icones.length * tamanhoPeca + (icones.length - 1) * espaco;
+        const inicio = (LARGURA - larguraLinha) / 2;
+        const y = 32 + linha * (tamanhoPeca + espaco);
+        return icones.map((icone, i) => {
+            const x = inicio + i * (tamanhoPeca + espaco);
+            return `<rect x="${x}" y="${y}" width="${tamanhoPeca}" height="${tamanhoPeca}" rx="14" fill="${CORES.superficie}" stroke="${CORES.linha}"/>
+<image x="${x + 13}" y="${y + 13}" width="38" height="38" href="data:image/svg+xml;base64,${emBase64("assets", "icons", `${icone}.svg`)}"/>`;
+        }).join("\n");
+    }).join("\n");
+    const altura = 64 + grupos.length * tamanhoPeca + (grupos.length - 1) * espaco;
+    return svg(LARGURA, altura, grupos.flat().join(", "), linhas);
+}
+
+function gerarContato() {
+    const { titulo, texto: frase, botao } = CONTATO;
+    const larguraBotao = Math.round(72 + larguraAproximada(botao, 16, 0.5));
+    const conteudo = [
+        texto(48, 96, titulo.toUpperCase(), { tamanho: 64, classe: "titulo" }),
+        texto(48, 136, frase, { tamanho: 18, cor: CORES.textoSuave }),
+        `<rect x="48" y="164" width="${larguraBotao}" height="48" rx="24" fill="${CORES.laranja}"/>`,
+        `<rect x="66" y="177" width="22" height="22" rx="5" fill="${CORES.escuroNoLaranja}"/>`,
+        texto(77, 194, "in", { tamanho: 14, peso: 500, cor: CORES.laranja, ancora: "middle" }),
+        texto(100, 194.5, botao, { tamanho: 16, peso: 500, cor: CORES.escuroNoLaranja })
+    ].join("\n");
+    return svg(LARGURA, 240, `${titulo} ${frase}`, conteudo);
+}
+
+function gerarBotao({ texto: rotulo, icone, destaque }) {
+    const altura = 48;
+    const largura = Math.round(72 + larguraAproximada(rotulo, 16, 0.5));
+    const fundo = destaque ? CORES.laranja : CORES.fundo;
+    const corTexto = destaque ? CORES.escuroNoLaranja : CORES.texto;
+    const desenhoIcone = icone === "monograma"
+        ? `<rect x="18" y="13" width="22" height="22" rx="6" fill="${CORES.escuroNoLaranja}"/>`
+            + texto(29, 30, CABECALHO.iniciais, { tamanho: 14, classe: "titulo", cor: CORES.laranja, ancora: "middle" })
+        : `<image x="18" y="13" width="22" height="22" href="data:image/svg+xml;base64,${emBase64("assets", "icons", `${icone}.svg`)}"/>`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${largura}" height="${altura}" viewBox="0 0 ${largura} ${altura}" role="img" aria-label="${escaparXml(rotulo)}">
+${ESTILO}
+<rect x="0.5" y="0.5" width="${largura - 1}" height="${altura - 1}" rx="${altura / 2}" fill="${fundo}" stroke="${destaque ? CORES.laranja : CORES.linha}"/>
+${desenhoIcone}
+${texto(52, 30.5, rotulo, { tamanho: 16, peso: 500, cor: corTexto })}
+</svg>
+`;
+}
+
+// ---------------------------------------------------------------------------
+// Projetos
+// ---------------------------------------------------------------------------
 
 function gerarDestaque() {
-    const { nome, tipo, descricao, decisoes, trocas, tecnologias } = DESTAQUE;
+    const { nome, tipo, descricao, decisoes, requisicoes, respostaAberta, corpoResposta, tecnologias } = DESTAQUE;
 
-    const topo = [
-        texto(40, 58, nome, { tamanho: 28, peso: 500 }),
-        texto(840, 56, tipo, { tamanho: 13, cor: CORES.laranja, ancora: "end" }),
-        texto(40, 90, descricao, { tamanho: 16, cor: CORES.textoSuave })
-    ].join("\n");
-
-    const listaDecisoes = decisoes.map((decisao, i) => {
-        const y = 140 + i * 30;
-        return `<rect x="40" y="${y - 9}" width="6" height="6" rx="1" fill="${CORES.laranja}"/>`
-            + texto(58, y, decisao, { tamanho: 15 });
+    // Ilustração: uma tela de cliente HTTP, com as requisições e a resposta do 409 aberta
+    const mx = 24, my = 24, ml = LARGURA - 48, ma = 220;
+    const divisao = mx + 330;
+    const lista = requisicoes.map(([metodo, rota, status], i) => {
+        const y = my + 48 + i * 40;
+        const aberta = i === respostaAberta;
+        return (aberta ? `<rect x="${mx + 10}" y="${y - 24}" width="310" height="36" rx="8" fill="${CORES.superficie2}"/>` : "")
+            + texto(mx + 24, y, metodo, { tamanho: 12.5, classe: "mono", cor: corDoMetodo(metodo) })
+            + texto(mx + 88, y, rota, { tamanho: 12.5, classe: "mono", cor: aberta ? CORES.texto : CORES.textoSuave })
+            + texto(mx + 306, y, status, { tamanho: 12.5, classe: "mono", cor: corDoStatus(status), ancora: "end" });
     }).join("\n");
 
-    // Painel com as respostas da API
-    const px = 448;
-    const painel = [`<rect x="${px}" y="116" width="392" height="${28 + trocas.length * 28}" rx="12" fill="${CORES.superficie}" stroke="${CORES.linha}"/>`]
-        .concat(trocas.map(([metodo, rota, status, frase], i) => {
-            const y = 146 + i * 28;
-            return texto(px + 18, y, metodo, { tamanho: 12.5, classe: "mono", cor: CORES.laranja })
-                + texto(px + 88, y, rota, { tamanho: 12.5, classe: "mono", cor: CORES.texto })
-                + texto(px + 374, y, `${status} ${frase}`, { tamanho: 12.5, classe: "mono", cor: corDoStatus(status), ancora: "end" });
-        }))
-        .join("\n");
-
-    const rodape = etiquetas(40, 274, tecnologias);
-
-    const rotulo = `${nome}: ${descricao} ${decisoes.join(". ")}.`;
-    return svg(880, 330, rotulo, `${topo}\n${listaDecisoes}\n${painel}\n${rodape}`);
-}
-
-function gerarProjeto(projeto) {
-    const { nome, tipo, descricao, tecnologias } = projeto;
-
-    const conteudo = [
-        texto(28, 50, nome, { tamanho: 21, peso: 500 }),
-        texto(402, 48, tipo, { tamanho: 12, cor: CORES.textoSuave, ancora: "end" }),
-        texto(28, 84, descricao[0], { tamanho: 14, cor: CORES.textoSuave }),
-        texto(28, 106, descricao[1], { tamanho: 14, cor: CORES.textoSuave }),
-        etiquetas(28, 132, tecnologias)
+    const [, , statusAberto] = requisicoes[respostaAberta];
+    const corpo = [
+        texto(divisao + 28, my + 40, `${statusAberto} Conflict`, { tamanho: 13, classe: "mono", cor: corDoStatus(statusAberto) }),
+        texto(divisao + 28, my + 76, "{", { tamanho: 13, classe: "mono", cor: CORES.textoSuave }),
+        ...corpoResposta.map(([chave, valor], i) => {
+            const virgula = i < corpoResposta.length - 1 ? "," : "";
+            return `<text x="${divisao + 46}" y="${my + 100 + i * 24}" class="mono" font-size="13" fill="${CORES.texto}"><tspan fill="${CORES.laranja}">"${chave}"</tspan>: ${escaparXml(valor)}${virgula}</text>`;
+        }),
+        texto(divisao + 28, my + 100 + corpoResposta.length * 24, "}", { tamanho: 13, classe: "mono", cor: CORES.textoSuave })
     ].join("\n");
 
-    const rotulo = `${nome}: ${descricao.join(" ")}`;
-    return svg(430, 186, rotulo, conteudo);
+    const tela = [
+        moldura(mx, my, ml, ma),
+        `<line x1="${divisao}" y1="${my + 1}" x2="${divisao}" y2="${my + ma - 1}" stroke="${CORES.linha}"/>`,
+        lista,
+        corpo
+    ].join("\n");
+
+    // Texto do card
+    const base = my + ma;
+    const coluna = (LARGURA - 96) / 2;
+    const listaDecisoes = decisoes.map((decisao, i) => {
+        const x = 48 + (i % 2) * (coluna + 16);
+        const y = base + 136 + Math.floor(i / 2) * 30;
+        return `<rect x="${x}" y="${y - 9}" width="6" height="6" rx="1" fill="${CORES.laranja}"/>` + texto(x + 18, y, decisao, { tamanho: 15 });
+    }).join("\n");
+
+    const conteudo = [
+        tela,
+        texto(48, base + 66, nome.toUpperCase(), { tamanho: 48, classe: "titulo" }),
+        texto(LARGURA - 48, base + 62, tipo, { tamanho: 13, cor: CORES.laranja, ancora: "end" }),
+        texto(48, base + 98, descricao, { tamanho: 16, cor: CORES.textoSuave }),
+        listaDecisoes,
+        etiquetas(48, base + 192, tecnologias)
+    ].join("\n");
+
+    return svg(LARGURA, base + 252, `${nome}: ${descricao} ${decisoes.join(". ")}.`, conteudo);
+}
+
+// Ilustrações dos cards menores (área de 398 x 150)
+
+function ilustracaoDiagrama(x, y) {
+    const tabela = (tx, nome, campos) => {
+        const altura = 30 + campos.length * 20;
+        return `<rect x="${tx}" y="${y + 18}" width="138" height="${altura}" rx="8" fill="${CORES.superficie2}" stroke="${CORES.linha}"/>`
+            + texto(tx + 14, y + 38, nome, { tamanho: 12.5, classe: "mono", cor: CORES.laranja })
+            + campos.map((campo, i) => texto(tx + 14, y + 62 + i * 20, campo, { tamanho: 11.5, classe: "mono", cor: CORES.textoSuave })).join("");
+    };
+    return [
+        tabela(x + 30, "autor", ["id", "nome", "nacionalidade"]),
+        tabela(x + 230, "livro", ["id", "isbn", "titulo", "id_autor"]),
+        `<line x1="${x + 168}" y1="${y + 66}" x2="${x + 230}" y2="${y + 66}" stroke="${CORES.laranja}" stroke-width="1.5"/>`,
+        texto(x + 176, y + 60, "1", { tamanho: 11, classe: "mono", cor: CORES.laranja }),
+        texto(x + 220, y + 60, "N", { tamanho: 11, classe: "mono", cor: CORES.laranja, ancora: "end" })
+    ].join("\n");
+}
+
+function ilustracaoEndpoints(x, y) {
+    const rotas = [["GET", "/products"], ["POST", "/products"], ["GET", "/products/{id}"], ["PUT", "/products/{id}"], ["DELETE", "/products/{id}"]];
+    return rotas.map(([metodo, rota], i) => {
+        const ly = y + 32 + i * 25;
+        return texto(x + 28, ly, metodo, { tamanho: 12.5, classe: "mono", cor: corDoMetodo(metodo) })
+            + texto(x + 96, ly, rota, { tamanho: 12.5, classe: "mono", cor: CORES.textoSuave });
+    }).join("\n");
+}
+
+function ilustracaoNavegador(x, y) {
+    const pontos = [CORES.vermelho, CORES.laranja, CORES.verde]
+        .map((cor, i) => `<circle cx="${x + 20 + i * 14}" cy="${y + 18}" r="4.5" fill="${cor}"/>`).join("");
+    const campos = [0, 1].map((i) => `<rect x="${x + 24}" y="${y + 50 + i * 34}" width="170" height="24" rx="6" fill="none" stroke="${CORES.linha}"/>`
+        + texto(x + 34, y + 66 + i * 34, i === 0 ? "nome do produto" : "preço", { tamanho: 11.5, cor: CORES.textoApagado })).join("");
+    const linhasTabela = [0, 1, 2].map((i) => `<rect x="${x + 220}" y="${y + 50 + i * 28}" width="154" height="20" rx="4" fill="${CORES.superficie2}"/>`).join("");
+    return [
+        pontos,
+        `<rect x="${x + 70}" y="${y + 9}" width="${398 - 86}" height="18" rx="9" fill="${CORES.superficie2}"/>`,
+        texto(x + 82, y + 22, "localhost:8080/formulario.html", { tamanho: 10.5, classe: "mono", cor: CORES.textoSuave }),
+        `<line x1="${x}" y1="${y + 36}" x2="${x + 398}" y2="${y + 36}" stroke="${CORES.linha}"/>`,
+        campos,
+        `<rect x="${x + 24}" y="${y + 118}" width="80" height="22" rx="6" fill="${CORES.laranja}"/>`,
+        texto(x + 64, y + 133, "Salvar", { tamanho: 11.5, peso: 500, cor: CORES.escuroNoLaranja, ancora: "middle" }),
+        linhasTabela
+    ].join("\n");
+}
+
+function ilustracaoTerminal(x, y) {
+    // Um tabuleiro no meio de uma partida, com os símbolos do jogo (cada célula tem posição fixa)
+    const tabuleiro = [
+        ["?", "?", "1", " ", " ", " "],
+        ["?", "X", "1", " ", " ", " "],
+        ["1", "1", "1", " ", "1", "1"],
+        [" ", " ", " ", "1", "?", "?"],
+        [" ", " ", " ", "1", "?", "?"]
+    ];
+    const coluna = (i) => x + 150 + i * 26;
+    const corDaCelula = (c) => (c === "?" ? CORES.textoSuave : c === "X" ? CORES.laranja : CORES.azul);
+    const cabecalho = [0, 1, 2, 3, 4, 5].map((i) => texto(coluna(i), y + 30, String(i), { tamanho: 12, classe: "mono", cor: CORES.textoApagado, ancora: "middle" })).join("");
+    const linhas = tabuleiro.map((linha, l) => {
+        const ly = y + 54 + l * 20;
+        return texto(coluna(-1), ly, String(l), { tamanho: 12, classe: "mono", cor: CORES.textoApagado, ancora: "middle" })
+            + linha.map((c, i) => (c === " " ? "" : texto(coluna(i), ly, c, { tamanho: 12, classe: "mono", cor: corDaCelula(c), ancora: "middle" }))).join("");
+    }).join("\n");
+    return `${cabecalho}\n${linhas}`;
+}
+
+const ILUSTRACOES = {
+    diagrama: ilustracaoDiagrama,
+    endpoints: ilustracaoEndpoints,
+    navegador: ilustracaoNavegador,
+    terminal: ilustracaoTerminal
+};
+
+function gerarProjeto(projeto) {
+    const { nome, tipo, descricao, tecnologias, ilustracao } = projeto;
+    const conteudo = [
+        moldura(16, 16, 398, 150),
+        ILUSTRACOES[ilustracao](16, 16),
+        texto(28, 214, nome.toUpperCase(), { tamanho: 32, classe: "titulo" }),
+        texto(402, 210, tipo, { tamanho: 12, cor: CORES.textoSuave, ancora: "end" }),
+        texto(28, 244, descricao[0], { tamanho: 14, cor: CORES.textoSuave }),
+        texto(28, 266, descricao[1], { tamanho: 14, cor: CORES.textoSuave }),
+        etiquetas(28, 288, tecnologias)
+    ].join("\n");
+    return svg(430, 340, `${nome}: ${descricao.join(" ")}`, conteudo);
 }
 
 // ---------------------------------------------------------------------------
 
 mkdirSync(SAIDA, { recursive: true });
 
-writeFileSync(join(SAIDA, "cabecalho.svg"), gerarCabecalho());
-writeFileSync(join(SAIDA, `${DESTAQUE.arquivo}.svg`), gerarDestaque());
-PROJETOS.forEach((projeto) => writeFileSync(join(SAIDA, `${projeto.arquivo}.svg`), gerarProjeto(projeto)));
+const salvar = (nome, conteudo) => writeFileSync(join(SAIDA, `${nome}.svg`), conteudo);
+
+salvar("cabecalho", gerarCabecalho());
+BOTOES.forEach((botao) => salvar(botao.arquivo, gerarBotao(botao)));
+// emBreve vira titulo-em-breve.svg
+Object.keys(TITULOS).forEach((chave) => salvar(`titulo-${chave.replace(/[A-Z]/g, (letra) => `-${letra.toLowerCase()}`)}`, gerarTitulo(chave)));
+salvar("sobre", gerarSobre());
+salvar(DESTAQUE.arquivo, gerarDestaque());
+PROJETOS.forEach((projeto) => salvar(projeto.arquivo, gerarProjeto(projeto)));
+salvar("stack", gerarStack(STACK));
+salvar("em-breve", gerarStack(EM_BREVE));
+salvar("contato", gerarContato());
 
 console.log("SVGs gerados em profile/");
