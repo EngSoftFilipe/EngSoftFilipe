@@ -4,9 +4,7 @@
 <a href="https://www.linkedin.com/in/filipe-gabriel-8450a5294/"><img src="profile/botao-linkedin.svg" height="48" alt="LinkedIn"></a>
 <a href="https://github.com/EngSoftFilipe?tab=repositories"><img src="profile/botao-repositorios.svg" height="48" alt="Repositórios"></a>
 </div>
-
 <img src="profile/titulo-sobre.svg" width="100%" alt="Sobre">
-<img src="profile/sobre.svg" width="100%" alt="...">
 <img src="profile/sobre.svg" width="100%" alt="Sou estudante de Engenharia de Software e construo APIs REST com Java e Spring Boot. Gosto de entender o porquê de cada decisão: por que a regra vai no banco e não só no código, por que um erro nunca pode vazar o SQL, por que o contrato da API vem antes. Meu foco é o back-end, com o objetivo de me tornar full stack. Hoje estudo Spring Security e JWT, com segurança andando junto em cada projeto.">
 <img src="profile/titulo-destaque.svg" width="100%" alt="Projeto em destaque">
 <a href="https://github.com/EngSoftFilipe/study-record"><img src="profile/projeto-study-record.svg" width="100%" alt="study-record: API REST para registrar sessões de estudo, com uma sessão por dia garantida por UNIQUE no banco, erros em ProblemDetail e banco versionado com Flyway"></a>
